@@ -1,0 +1,47 @@
+# Rust build artefacts
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
+
+# Local secrets
+*.kek
+*.pem
+*.key
+
+# Local databases & dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+*.swp
+
+# Generated documentation (the only doc allowed is README.md at repo root)
+target/doc/
+/doc/
+/docs/
+*.pdf
+
+# Generated OpenAPI artefacts: the spec is served from the live binary, not committed.
+openapi.json
+openapi.yaml
+
+# Test/coverage outputs
+tarpaulin-report.html
+lcov.info
+*.profraw
+
+# Container artefacts
+*.tar
+*.tar.gz
