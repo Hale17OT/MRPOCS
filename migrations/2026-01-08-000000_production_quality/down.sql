@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS non_conformance_reports;
+DROP TABLE IF EXISTS inspection_defects;
+DROP TABLE IF EXISTS inspections;
+DROP TABLE IF EXISTS inspection_plans;
+DROP TABLE IF EXISTS defect_codes;
+DROP TABLE IF EXISTS production_completions;
+DROP TABLE IF EXISTS material_issues;
+DROP TABLE IF EXISTS production_order_operations;
+DROP TABLE IF EXISTS production_orders;
