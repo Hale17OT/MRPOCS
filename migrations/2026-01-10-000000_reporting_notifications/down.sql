@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS report_executions;
+DROP TABLE IF EXISTS notification_templates;
+DROP TABLE IF EXISTS notifications;
