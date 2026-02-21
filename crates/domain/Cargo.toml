@@ -1,0 +1,21 @@
+[package]
+name = "mrp-domain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+mrp-common = { path = "../common" }
+mrp-storage = { path = "../storage" }
+serde.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+async-trait.workspace = true
+utoipa.workspace = true
