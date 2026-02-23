@@ -1,0 +1,24 @@
+[package]
+name = "mrp-auth"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+mrp-common = { path = "../common" }
+serde.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+jsonwebtoken.workspace = true
+bcrypt.workspace = true
+zeroize.workspace = true
+rand.workspace = true
+base64.workspace = true
+sha2.workspace = true
+utoipa.workspace = true
