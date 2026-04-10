@@ -1,0 +1,62 @@
+[package]
+name = "mrp-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mrp_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mrp-api"
+path = "src/main.rs"
+
+[dependencies]
+mrp-common = { path = "../common" }
+mrp-auth = { path = "../auth" }
+mrp-crypto = { path = "../crypto" }
+mrp-storage = { path = "../storage" }
+mrp-domain = { path = "../domain" }
+mrp-engine = { path = "../mrp" }
+mrp-costing = { path = "../costing" }
+mrp-reporting = { path = "../reporting" }
+mrp-notifications = { path = "../notifications" }
+
+actix-web.workspace = true
+actix-rt.workspace = true
+tokio.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+rust_decimal.workspace = true
+validator.workspace = true
+
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-actix-web.workspace = true
+
+prometheus.workspace = true
+figment.workspace = true
+
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
+
+diesel.workspace = true
+diesel-async.workspace = true
+bb8.workspace = true
+once_cell.workspace = true
+regex.workspace = true
+csv.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+serial_test.workspace = true
+actix-http.workspace = true
