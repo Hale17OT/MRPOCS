@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MRP API — Swagger UI (authenticated)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 64rem; }
+      code { background: #f3f3f3; padding: 0.1rem 0.25rem; border-radius: 0.25rem; }
+      .note { background: #fffae6; padding: 1rem; border-left: 4px solid #d4a017; }
+    </style>
+  </head>
+  <body>
+    <h1>MRP API documentation (private mode)</h1>
+    <p>
+      This deployment runs with <code>MRP_PUBLIC_OPENAPI=false</code>. The
+      OpenAPI document is served from
+      <a href="/openapi.json">/openapi.json</a> but requires a bearer token
+      whose principal holds the <code>system:read</code> permission.
+    </p>
+    <p>
+      To view it in Swagger UI: obtain a token via
+      <code>POST /auth/login</code>, then point any external Swagger UI
+      instance at <code>/openapi.json</code> with the
+      <code>Authorize</code> action set to your bearer token.
+    </p>
+    <div class="note">
+      The bundled static Swagger UI assets are not exposed in private
+      mode. Use the JSON endpoint directly or run Swagger UI locally
+      against it.
+    </div>
+  </body>
+</html>
