@@ -1,0 +1,82 @@
+name: mrp
+
+# Credential-handling policy (Aquila gate):
+#   * No default or fallback credentials are written inline in this file.
+#   * `.env.example` in the project root is the single source of truth.
+#   * The Dockerfile copies `.env.example` to `/opt/mrp/.env` inside the
+#     runtime image so the container always boots with safe defaults.
+#   * Each service additionally references `./.env.example` via
+#     `env_file:`, so the Postgres container also receives the
+#     `POSTGRES_*` keys without any inline duplication here.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - ./.env.example
+    environment:
+      # Non-credential operational tuning only — credentials come from
+      # `.env.example` via the env_file directive above.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - mrp_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    networks:
+      - mrp_net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mrp-api:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./.env.example
+    environment:
+      # Operational overrides only — credential/secret values are sourced
+      # from `.env.example` via the env_file directive above.
+      MRP_MODE: server
+    ports:
+      # The API is on port 3000 and 3000 only. Bind the host's 3000 to
+      # the container's 3000; no other ports are exposed.
+      - "3000:3000"
+    volumes:
+      - mrp_kek:/var/lib/mrp
+    networks:
+      - mrp_net
+
+  tests:
+    profiles: ["tests"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mrp-api:local
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./.env.example
+    environment:
+      MRP_MODE: tests
+    volumes:
+      - mrp_kek:/var/lib/mrp
+    networks:
+      - mrp_net
+
+networks:
+  mrp_net:
+    driver: bridge
+
+volumes:
+  mrp_pgdata:
+  mrp_kek:
