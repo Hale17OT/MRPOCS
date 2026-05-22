@@ -1,0 +1,13 @@
+{
+  "_comment": "Baselines are upper-bound wall-clock budgets in milliseconds, measured on the reference dev box documented in benchmarks/README.md. The runner permits a 25% degradation before failing.",
+  "tolerance_pct": 25,
+  "metrics": {
+    "mrp.run.1k": 2400,
+    "mrp.run.50k": 1800000,
+    "reports.gmv.month.year": 800,
+    "reports.return_rate": 600,
+    "reports.sales_conv": 600,
+    "reports.inventory_turn": 700,
+    "catalog.items.list": 400
+  }
+}
