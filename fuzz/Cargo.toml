@@ -1,0 +1,45 @@
+[package]
+name = "mrp-fuzz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "mrp_engine_fuzzer"
+path = "mrp_engine_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "jwt_fuzzer"
+path = "jwt_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "crypto_fuzzer"
+path = "crypto_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "datetime_fuzzer"
+path = "datetime_fuzzer.rs"
+test = false
+doc = false
+bench = false
+
+[dependencies]
+libfuzzer-sys = "0.4"
+chrono.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+mrp-auth = { path = "../crates/auth" }
+mrp-common = { path = "../crates/common" }
+mrp-crypto = { path = "../crates/crypto" }
+mrp-engine = { path = "../crates/mrp" }

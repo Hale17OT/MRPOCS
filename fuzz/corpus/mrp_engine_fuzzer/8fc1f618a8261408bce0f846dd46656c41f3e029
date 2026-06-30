@@ -1,0 +1,30 @@
+{
+  "today": "2026-05-01",
+  "demands": [
+    {
+      "item_id": 1,
+      "quantity": "10",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 1,
+      "kind": "produce",
+      "lead_time_days": 3,
+      "safety_stock": "0",
+      "on_hand": "ат,
+      "lot_sizing": {
+        "kind": "lot_for_lot"
+      },
+      "components": [
+        {
+          "child_item_id": 1,
+          "quantity_per": "2",
+          "scrap_pct": "0"
+        }
+      ],
+      "bom_missing": false,
+      "routing_missing{
+  "today"":: 

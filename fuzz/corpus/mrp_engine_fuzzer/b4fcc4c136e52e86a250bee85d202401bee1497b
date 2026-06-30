@@ -1,0 +1,35 @@
+{
+  "to      "quantity": "120",
+      "due_date": "2826-06-01",
+      "parent_index": null
+    }
+  time_days": 5,
+  n_hanq": "3",
+      "lot_sizing": {
+        "kind": "fixed_order_qty",
+        "qty":day": "2026-05-01",
+  "demands": [
+    {
+      "item_id": 7,
+      "quantity": "120",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 7,
+      "kind": "purchase",
+      "lead_time_days": 5,
+      "safety_stock": "10",
+      "on_hand": "3",
+      "lot_sizing": {
+        "kind": "fixed_order_qty",
+        "qty": "50"
+      },
+      "components": [],
+      "bom_missing": false,
+     ("routing_missing": false
+    }
+  ]
+}

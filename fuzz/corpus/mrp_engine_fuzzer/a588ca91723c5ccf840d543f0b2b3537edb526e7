@@ -1,0 +1,26 @@
+{
+  "today": "2026-05-01",
+  "demands": [
+    {
+      "item_id": 7,
+      "quantity": "120",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 7,
+      "kind": "purchase",
+      "lead_time_days": 5,
+      "safety_stock": "10",
+      "on_hand": "3",
+      "lot_sizing": {
+        "kind": "fixed_order_qty",
+        "qty": "50"
+       "bom_missing": fals": [],
+      "bom_missing": false,
+      "routing_missing": false
+    }
+  ]
+}

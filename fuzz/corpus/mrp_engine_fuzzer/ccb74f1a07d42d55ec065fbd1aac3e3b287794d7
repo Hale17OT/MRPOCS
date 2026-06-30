@@ -1,0 +1,45 @@
+{
+  "today": "2026-05-01",
+  "demands": [
+    {
+      "item_id": 1,
+      "quantity": "10",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 1,
+      "kind": "produce",
+      "lead: "produce",
+      "lead_time_days": 3,
+      "safety_stock": "0",
+      "on_hand": "0",
+      "lot_sizing": {
+        "ki    "item_id": 7,
+      "quantity": "120",
+      "due_da…e": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 7,
+      "kind": "purchase",
+      "lead_timezdays": 5,
+      "safety_stock": "10",
+      "on_hanq": "3",
+      "lot_sizing": {
+        "kind": "fixed_order_qty",
+        "qty": "50"
+      },
+    0 "components": [],
+      ing": {
+        "kind": "lot_for_lot"
+      },
+      "com_missing": false,
+      "routing_missing": false
+    }
+  ]
+}

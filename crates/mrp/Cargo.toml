@@ -9,15 +9,10 @@ publish = false
 path = "src/lib.rs"
 
 [dependencies]
-mrp-common = { path = "../common" }
-mrp-storage = { path = "../storage" }
-mrp-domain = { path = "../domain" }
 serde.workspace = true
 chrono.workspace = true
 rust_decimal.workspace = true
 thiserror.workspace = true
-tracing.workspace = true
-utoipa.workspace = true
 
 [dev-dependencies]
 rust_decimal_macros.workspace = true

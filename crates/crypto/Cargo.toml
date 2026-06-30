@@ -9,10 +9,8 @@ publish = false
 path = "src/lib.rs"
 
 [dependencies]
-mrp-common = { path = "../common" }
 serde.workspace = true
 thiserror.workspace = true
-tracing.workspace = true
 aes-gcm.workspace = true
 rand.workspace = true
 zeroize.workspace = true

@@ -1,0 +1,31 @@
+{
+  "today": "2026-05-01",
+  "demands": [
+    {
+      "item_id": 7,
+      "quantity": "120",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 7,
+     
+  "demands": [
+    {
+      "item_id": 1,
+      "quantity": "10",
+      "due_date": "2026-06-01",
+      "parent_index": null
+    }
+  ],
+  "snapshots": [
+    {
+      "item_id": 1,
+      "kind": "produce",
+      "lea"bom_missing": false,
+      "routing_missing": false
+    }
+  ]
+}
