@@ -1,7 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$SCRIPT_DIR/fuzz/Cargo.toml" ]; then
+  ROOT="$SCRIPT_DIR"
+elif [ -f "$SCRIPT_DIR/../fuzz/Cargo.toml" ]; then
+  ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+else
+  echo "unable to locate repo root from $SCRIPT_DIR" >&2
+  exit 1
+fi
+
 cd "$ROOT"
 
 mkdir -p "$OUT"
